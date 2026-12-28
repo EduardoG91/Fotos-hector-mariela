@@ -1,0 +1,14 @@
+{
+  "name": "galeria-hector-mariela",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Galería privada de fotografías de boda para Hector y Mariela con Supabase Storage",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.89.0",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2"
+  }
+}
