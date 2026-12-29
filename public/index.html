@@ -142,6 +142,32 @@
       Un día inolvidable, lleno de amor y momentos especiales.
       Gracias por formar parte de nuestra historia.
     </p>
+<div style="margin:30px auto;">
+  <button
+    onclick="shareGallery()"
+    style="background:#c9ad82;color:#171717;border:0;
+    padding:14px 28px;border-radius:30px;
+    font-size:14px;cursor:pointer;">
+    Compartir galería
+  </button>
+</div>
+
+<script>
+function shareGallery() {
+  const url = window.location.href;
+
+  if (navigator.share) {
+    navigator.share({
+      title: 'Héctor y Mariela | Nuestra boda',
+      text: 'Te compartimos las fotografías de nuestra boda.',
+      url: url
+    });
+  } else {
+    navigator.clipboard.writeText(url);
+    alert('Enlace copiado. Ya puedes compartirlo.');
+  }
+}
+</script>
   </header>
 
   <main>
