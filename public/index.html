@@ -4,9 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#171717">
-  <title>Hector y Mariela | Nuestra boda</title>
+  <title>Héctor y Mariela | Nuestra boda</title>
+
   <style>
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
       background: #171717;
@@ -14,19 +16,24 @@
       font-family: Georgia, serif;
       text-align: center;
     }
+
     header { padding: 65px 20px 35px; }
+
     .eyebrow {
       font: 11px Arial, sans-serif;
       letter-spacing: 4px;
       color: #c9ad82;
       text-transform: uppercase;
     }
+
     h1 {
       font-size: clamp(36px, 9vw, 58px);
       font-weight: normal;
       margin: 22px 0 12px;
     }
+
     .date { color: #c9ad82; font-size: 15px; }
+
     .intro {
       color: #c9c4bc;
       font: 14px Arial, sans-serif;
@@ -34,7 +41,9 @@
       margin: 25px auto;
       max-width: 420px;
     }
+
     main { padding: 20px 16px 65px; }
+
     .gallery {
       max-width: 1100px;
       margin: 30px auto;
@@ -42,6 +51,7 @@
       grid-template-columns: repeat(2, 1fr);
       gap: 10px;
     }
+
     .photo {
       border: 0;
       padding: 0;
@@ -49,18 +59,21 @@
       cursor: pointer;
       overflow: hidden;
     }
+
     .photo img {
       display: block;
       width: 100%;
       aspect-ratio: 4 / 5;
       object-fit: cover;
     }
+
     .loading {
       grid-column: 1 / -1;
       color: #c9c4bc;
       font: 14px Arial, sans-serif;
       padding: 35px 10px;
     }
+
     footer {
       border-top: 1px solid #444;
       padding: 28px 15px;
@@ -68,7 +81,8 @@
       font: 12px Arial, sans-serif;
       line-height: 1.8;
     }
-    #viewer {
+
+    #lightbox {
       display: none;
       position: fixed;
       inset: 0;
@@ -78,30 +92,52 @@
       justify-content: center;
       padding: 45px 12px;
     }
-    #viewer img {
+
+    #lightbox.visible { display: flex; }
+
+    #lightbox-image {
       max-width: 100%;
-      max-height: 85vh;
+      max-height: 80vh;
       object-fit: contain;
     }
-    #close {
+
+    .close, .prev, .next {
       position: absolute;
-      top: 12px;
-      right: 18px;
       color: white;
       background: none;
       border: 0;
-      font-size: 34px;
+      font-size: 32px;
+      cursor: pointer;
     }
+
+    .close { top: 12px; right: 18px; }
+    .prev { left: 12px; top: 50%; }
+    .next { right: 12px; top: 50%; }
+
+    #lightbox-download {
+      position: absolute;
+      bottom: 15px;
+      color: #c9ad82;
+      font: 14px Arial, sans-serif;
+      text-decoration: none;
+    }
+
     @media (min-width: 700px) {
-      .gallery { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+      .gallery {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
     }
   </style>
 </head>
+
 <body>
+
   <header>
     <div class="eyebrow">Nuestra historia</div>
-    <h1>Hector y Mariela</h1>
+    <h1>Héctor y Mariela</h1>
     <div class="date">4 de diciembre de 2026</div>
+
     <p class="intro">
       Un día inolvidable, lleno de amor y momentos especiales.
       Gracias por formar parte de nuestra historia.
@@ -110,21 +146,32 @@
 
   <main>
     <div class="eyebrow">Nuestros recuerdos</div>
+
     <section class="gallery" id="gallery">
       <p class="loading">Cargando fotografías...</p>
     </section>
   </main>
 
-  <div id="viewer">
-    <button id="close" aria-label="Cerrar">×</button>
-    <img id="largePhoto" alt="Fotografía ampliada">
+  <div id="lightbox" aria-hidden="true">
+    <button class="close" aria-label="Cerrar">×</button>
+    <button class="prev" aria-label="Anterior">‹</button>
+    <img id="lightbox-image" alt="Fotografía de Héctor y Mariela">
+    <button class="next" aria-label="Siguiente">›</button>
+    <a id="lightbox-download" download>Descargar fotografía</a>
   </div>
 
   <footer>
     Fotografías: Eduardo Gómez<br>
-    Hector y Mariela · 2026
+    Héctor y Mariela · 2026
   </footer>
 
+  <script>
+    window.GALLERY_CONFIG = {
+      token: "c102fb939f445f008bbd30965ab854aa"
+    };
+  </script>
+
   <script src="/assets/gallery.js"></script>
+
 </body>
 </html>
